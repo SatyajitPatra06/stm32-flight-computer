@@ -1,0 +1,12 @@
+# Uses arm-none-eabi-gcc from PATH, or from -DARM_TOOLCHAIN=/path/to/bin
+set(CMAKE_SYSTEM_NAME Generic)
+set(CMAKE_SYSTEM_PROCESSOR arm)
+set(CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY)
+list(APPEND CMAKE_TRY_COMPILE_PLATFORM_VARIABLES ARM_TOOLCHAIN)
+if(ARM_TOOLCHAIN)
+  set(P "${ARM_TOOLCHAIN}/")
+endif()
+set(CMAKE_C_COMPILER "${P}arm-none-eabi-gcc")
+set(CMAKE_ASM_COMPILER "${P}arm-none-eabi-gcc")
+set(CMAKE_OBJCOPY "${P}arm-none-eabi-objcopy" CACHE STRING "")
+set(CMAKE_SIZE "${P}arm-none-eabi-size" CACHE STRING "")

@@ -1,0 +1,9 @@
+.venv/
+firmware/third_party/
+firmware/build/
+tests/unit/build/
+__pycache__/
+.pytest_cache/
+.DS_Store
+*-backups/
+*.kicad_prl
